@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Wanaka Games · App Store 商店页预览</title>
+<meta name="description" content="Wanaka Games App Store 详情页 & 搜索结果页真机效果预览（含预告视频与最新 6 张商店图）" />
+<meta property="og:title" content="Wanaka Games · App Store 商店页预览" />
+<meta property="og:description" content="在手机或电脑上直接体验 Wanaka Games 商店预告视频与 6 张最新商店图的真实展示效果" />
+<meta property="og:image" content="assets/poster.jpg" />
+<link rel="icon" type="image/png" href="assets/icon.png" />
+<style>
+  :root {
+    --studio-bg: #0c0e13;
+    --studio-bar: rgba(22, 24, 32, 0.86);
+    --studio-border: rgba(255, 255, 255, 0.10);
+    --studio-muted: #9398a8;
+    --accent: #d7ff1f;
+
+    /* iOS App Store Light Theme */
+    --ios-bg: #ffffff;
+    --ios-surface: #f2f2f7;
+    --ios-text: #000000;
+    --ios-sub: #8e8e93;
+    --ios-sub2: #636366;
+    --ios-sep: rgba(60, 60, 67, 0.14);
+    --ios-blue: #007aff;
+    --ios-get-bg: #f0f1f6;
+    --ios-get-fg: #007aff;
+    --ios-tab-bg: rgba(249, 249, 249, 0.92);
+    --ios-img-border: rgba(0, 0, 0, 0.08);
+  }
+
+  .ios-dark {
+    --ios-bg: #000000;
+    --ios-surface: #1c1c1e;
+    --ios-text: #ffffff;
+    --ios-sub: #8e8e93;
+    --ios-sub2: #aeaeb2;
+    --ios-sep: rgba(84, 84, 88, 0.45);
+    --ios-blue: #0a84ff;
+    --ios-get-bg: #1c1c1e;
+    --ios-get-fg: #0a84ff;
+    --ios-tab-bg: rgba(22, 22, 24, 0.90);
+    --ios-img-border: rgba(255, 255, 255, 0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    width: 100%;
+    background: var(--studio-bg);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* =========================================================
+     DESKTOP SHOWCASE STAGE (CLEAN, DISTRACTION-FREE!)
+     ========================================================= */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 42%, #1d2030 0%, #0a0b0f 78%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .top-bar {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--studio-bar);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--studio-border);
+    padding: 6px 10px;
+    border-radius: 99px;
+    z-index: 30;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    white-space: nowrap;
+  }
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 8px 0 4px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .brand-pill img {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+  .bar-div {
+    width: 1px;
+    height: 16px;
+    background: var(--studio-border);
+    margin: 0 2px;
+  }
+  .bar-btn {
+    border: none;
+    background: transparent;
+    color: var(--studio-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .bar-btn:hover { color: #fff; }
+  .bar-btn.active {
+    background: var(--accent);
+    color: #111;
+  }
+
+  .bottom-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.42);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* Realistic iPhone 16 Pro Hardware Frame */
+  .phone-scaler {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center center;
+    margin-top: 26px;
+  }
+  .iphone-bezel {
+    position: relative;
+    width: 417px;
+    height: 876px;
+    padding: 12px;
+    border-radius: 64px;
+    background: linear-gradient(145deg, #3c3f48 0%, #1a1c22 42%, #2c2e36 100%);
+    box-shadow:
+      0 40px 96px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 0 0 2px #09090b;
+  }
+  .iphone-screen {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    border-radius: 53px;
+    overflow: hidden;
+    background: var(--ios-bg);
+    color: var(--ios-text);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* iOS Status Bar */
+  .ios-status {
+    height: 54px;
+    padding: 15px 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+    background: var(--ios-bg);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 34px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 25;
+  }
+  .ios-status-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ios-bat {
+    width: 24px; height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 3.5px;
+    padding: 1.5px;
+    position: relative;
+    opacity: 0.9;
+  }
+  .ios-bat::after {
+    content: "";
+    position: absolute;
+    right: -4px; top: 2.5px;
+    width: 2px; height: 4px;
+    background: currentColor;
+    border-radius: 0 1px 1px 0;
+  }
+  .ios-bat-fill {
+    width: 100%; height: 100%;
+    background: currentColor;
+    border-radius: 1.5px;
+  }
+
+  /* Scrollable App Store Viewport */
+  .ios-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 92px;
+  }
+  .ios-scroll::-webkit-scrollbar { display: none; }
+
+  /* =========================================================
+     REAL iOS APP STORE PRODUCT PAGE
+     ========================================================= */
+  .as-nav {
+    height: 36px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ios-blue);
+    font-size: 17px;
+  }
+  .as-back {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .as-hero {
+    padding: 6px 20px 18px;
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .as-icon {
+    width: 118px;
+    height: 118px;
+    border-radius: 26.5px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+  }
+  .as-icon img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 26.5px;
+  }
+  .as-hero-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .as-app-name {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ios-text);
+  }
+  .as-subtitle {
+    font-size: 14px;
+    color: var(--ios-sub);
+    line-height: 1.25;
+    margin-top: 3px;
+  }
+  .as-cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .as-get-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .as-get-btn {
+    background: var(--ios-blue);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 22px;
+    border-radius: 99px;
+    letter-spacing: 0.02em;
+  }
+  .as-iap {
+    font-size: 9px;
+    color: var(--ios-sub);
+    line-height: 1.15;
+  }
+  .as-share-icon {
+    color: var(--ios-blue);
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  /* Metadata Strip */
+  .as-meta-strip {
+    margin: 0 20px;
+    padding: 12px 0;
+    border-top: 0.5px solid var(--ios-sep);
+    border-bottom: 0.5px solid var(--ios-sep);
+    display: flex;
+    overflow-x: auto;
+  }
+  .as-meta-strip::-webkit-scrollbar { display: none; }
+  .as-meta-item {
+    flex: 0 0 auto;
+    min-width: 86px;
+    padding: 0 10px;
+    text-align: center;
+    position: relative;
+  }
+  .as-meta-item:first-child { padding-left: 0; }
+  .as-meta-item + .as-meta-item::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 10%; bottom: 10%;
+    width: 0.5px;
+    background: var(--ios-sep);
+  }
+  .as-meta-top {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ios-sub);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .as-meta-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ios-sub2);
+    margin: 2px 0;
+    line-height: 1.15;
+  }
+  .as-meta-bot { font-size: 11px; color: var(--ios-sub); }
+  .as-stars { font-size: 11px; letter-spacing: 0.5px; color: var(--ios-sub2); }
+
+  /* Horizontal Free-Swipe Media Carousel (exact 20px left alignment!) */
+  .as-gallery-section {
+    padding: 16px 0 18px;
+    border-bottom: 0.5px solid var(--ios-sep);
+  }
+  .as-carousel {
+    display: flex;
+    gap: 10px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    user-select: none;
+  }
+  .as-carousel:active { cursor: grabbing; }
+  .as-carousel::-webkit-scrollbar { display: none; }
+
+  .as-media-card {
+    position: relative;
+    flex: 0 0 228px;
+    aspect-ratio: 1242 / 2688;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 0.5px solid var(--ios-img-border);
+    background: #101218;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+  .as-media-card img,
+  .as-media-card video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Video End-Frame Logo Poster + Apple Translucent Play Circle */
+  .vid-poster-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    transition: opacity 0.24s ease;
+    pointer-events: none;
+  }
+  .vid-poster-layer.hidden { opacity: 0; }
+  .vid-poster-layer img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .vid-center-play {
+    position: absolute;
+    left: 50%; top: 66%;
+    transform: translate(-50%, -50%);
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(18, 18, 24, 0.46);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .vid-center-play.hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  .vid-center-play svg {
+    width: 24px; height: 24px;
+    fill: #ffffff;
+    margin-left: 3px;
+  }
+  .vid-center-play.mini { width: 34px; height: 34px; }
+  .vid-center-play.mini svg { width: 14px; height: 14px; margin-left: 2px; }
+
+  .vid-mute-btn {
+    position: absolute;
+    right: 10px; bottom: 10px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    transition: opacity 0.2s ease;
+  }
+  .vid-mute-btn.hidden { opacity: 0; pointer-events: none; }
+
+  .as-device-note {
+    padding: 12px 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ios-sub);
+    font-weight: 500;
+  }
+
+  /* Description & Ratings */
+  .as-desc-sec {
+    padding: 16px 20px;
+    border-bottom: 0.5px solid var(--ios-sep);
+  }
+  .as-desc-text {
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: var(--ios-text);
+    white-space: pre-line;
+  }
+  .as-dev-row {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .as-dev-name { color: var(--ios-blue); font-size: 15px; font-weight: 500; }
+  .as-dev-sub { font-size: 12px; color: var(--ios-sub); margin-top: 1px; }
+
+  .as-ratings-sec { padding: 16px 20px 24px; }
+  .as-sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .as-sec-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .as-sec-head a { font-size: 15px; color: var(--ios-blue); text-decoration: none; }
+  .as-rating-big { display: flex; align-items: center; gap: 20px; }
+  .as-score-num { font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .as-score-out { font-size: 14px; font-weight: 700; color: var(--ios-sub); text-align: center; margin-top: 4px; }
+  .as-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .as-bar-row { display: flex; align-items: center; gap: 6px; }
+  .as-bar-stars { width: 44px; text-align: right; font-size: 8px; color: var(--ios-sub); }
+  .as-bar-track { flex: 1; height: 3.5px; border-radius: 99px; background: var(--ios-sep); overflow: hidden; }
+  .as-bar-fill { height: 100%; background: var(--ios-sub2); border-radius: 99px; }
+
+  /* =========================================================
+     APP STORE SEARCH RESULTS VIEW (3 SLOTS SIDE-BY-SIDE!)
+     ========================================================= */
+  .sr-header {
+    padding: 8px 16px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sr-search-box {
+    flex: 1;
+    height: 36px;
+    background: var(--ios-surface);
+    border-radius: 11px;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 16px;
+    color: var(--ios-text);
+  }
+  .sr-cancel { color: var(--ios-blue); font-size: 16px; }
+  .sr-app-block { padding: 12px 16px 18px; }
+  .sr-app-block.competitor {
+    opacity: 0.85;
+    border-top: 0.5px solid var(--ios-sep);
+    padding-top: 18px;
+  }
+  .sr-app-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .sr-icon {
+    width: 62px; height: 62px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.08));
+  }
+  .sr-icon img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px; }
+  .sr-info { flex: 1; min-width: 0; }
+  .sr-name { font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr-sub { font-size: 13px; color: var(--ios-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .sr-stars { font-size: 11px; color: var(--ios-sub); margin-top: 3px; }
+  .sr-get {
+    background: var(--ios-get-bg);
+    color: var(--ios-get-fg);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+  .sr-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .sr-slot {
+    position: relative;
+    aspect-ratio: 1242 / 2688;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 0.5px solid var(--ios-img-border);
+    background: #101218;
+    cursor: pointer;
+  }
+  .sr-slot img,
+  .sr-slot video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .comp-card {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6px 10px;
+    color: #fff;
+    font-weight: 900;
+    text-align: center;
+    font-size: 11px;
+  }
+
+  /* Bottom Tab Bar */
+  .ios-tabbar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 83px;
+    padding: 8px 10px 22px;
+    background: var(--ios-tab-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 0.5px solid var(--ios-sep);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 20;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--ios-sub);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tab-item.active { color: var(--ios-blue); }
+  .tab-item svg { width: 22px; height: 22px; }
+  .ios-home-ind {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px; height: 5px;
+    border-radius: 99px;
+    background: var(--ios-text);
+    opacity: 0.9;
+    z-index: 25;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-height: 92vh;
+    max-width: 92vw;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+  }
+  .lightbox-inner img {
+    display: block;
+    max-height: 90vh;
+    max-width: 90vw;
+    object-fit: contain;
+  }
+  .lb-close {
+    position: fixed;
+    top: 20px; right: 22px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* Subtle floating mobile switcher pill (only shown on real phones) */
+  .mobile-float {
+    display: none;
+    position: fixed;
+    right: 14px;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    gap: 6px;
+    background: rgba(18, 20, 26, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 5px 7px;
+    border-radius: 99px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+  .mobile-float button {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .mobile-float button.active {
+    background: var(--accent);
+    color: #111;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(20, 22, 28, 0.94);
+    border: 1px solid rgba(215, 255, 31, 0.45);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 1200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* =========================================================
+     REAL IPHONE / MOBILE FULL-SCREEN NATIVE APP STORE VIEW
+     ========================================================= */
+  @media (max-width: 768px) {
+    html, body { background: var(--ios-bg); overflow: hidden; }
+    .stage {
+      width: 100%;
+      height: 100dvh;
+      padding: 0;
+      background: var(--ios-bg);
+      display: block;
+    }
+    .top-bar, .bottom-hint { display: none; }
+    .phone-scaler {
+      transform: none !important;
+      margin-top: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .iphone-bezel {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .iphone-screen {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+    .ios-status, .dynamic-island, .ios-home-ind { display: none; }
+    .as-nav { padding-top: env(safe-area-inset-top, 8px); height: auto; min-height: 40px; }
+    .sr-header { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+    .ios-tabbar { height: calc(62px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 6px); }
+    .mobile-float { display: flex; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<main class="stage">
+  <!-- Desktop Clean Floating Top Switcher -->
+  <div class="top-bar">
+    <div class="brand-pill">
+      <img src="assets/icon.png" alt="Wanaka" />
+      <span>Wanaka Store Preview</span>
+    </div>
+    <div class="bar-div"></div>
+    <button class="bar-btn active" data-view="product">📱 App 详情页</button>
+    <button class="bar-btn" data-view="search">🔍 搜索结果页 (前3位)</button>
+    <div class="bar-div"></div>
+    <button class="bar-btn" id="themeBtn">🌙 深色模式</button>
+    <button class="bar-btn" id="copyLinkBtn">🔗 复制分享链接</button>
+  </div>
+
+  <!-- Realistic iPhone 16 Pro Viewport -->
+  <div class="phone-scaler" id="phoneScaler">
+    <div class="iphone-bezel">
+      <div class="iphone-screen" id="iphoneScreen">
+        <!-- iOS Status Bar -->
+        <div class="ios-status">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-right">
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+              <rect x="0" y="7" width="2.6" height="5" rx="0.8"/>
+              <rect x="4.2" y="5" width="2.6" height="7" rx="0.8"/>
+              <rect x="8.4" y="2.5" width="2.6" height="9.5" rx="0.8"/>
+              <rect x="12.6" y="0" width="2.6" height="12" rx="0.8"/>
+            </svg>
+            <svg width="15" height="12" viewBox="0 0 16 12" fill="currentColor">
+              <path d="M8 9.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zm-3.5-2a5 5 0 0 1 7 0l-1.2 1.2a3.3 3.3 0 0 0-4.6 0L4.5 7.6zm-2.8-2.8a9 9 0 0 1 12.6 0l-1.2 1.2a7.3 7.3 0 0 0-10.2 0L1.7 4.8z"/>
+            </svg>
+            <div class="ios-bat"><div class="ios-bat-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- VIEW 1: PRODUCT PAGE -->
+        <div class="ios-scroll" id="productView">
+          <div class="as-nav">
+            <div class="as-back" id="backToSearch">
+              <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg>
+              <span>Search</span>
+            </div>
+          </div>
+
+          <div class="as-hero">
+            <div class="as-icon"><img src="assets/icon.png" alt="Wanaka Games" /></div>
+            <div class="as-hero-info">
+              <div>
+                <div class="as-app-name">Wanaka Games</div>
+                <div class="as-subtitle">Play, Make &amp; Remix Free Games</div>
+              </div>
+              <div class="as-cta-row">
+                <div class="as-get-wrap">
+                  <div class="as-get-btn">GET</div>
+                  <div class="as-iap">In-App<br>Purchases</div>
+                </div>
+                <div class="as-share-icon" id="shareIconBtn" title="复制链接">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                    <polyline points="16 6 12 2 8 6"/>
+                    <line x1="12" y1="2" x2="12" y2="15"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="as-meta-strip">
+            <div class="as-meta-item">
+              <div class="as-meta-top">1.2K RATINGS</div>
+              <div class="as-meta-val">4.9</div>
+              <div class="as-stars">★★★★★</div>
+            </div>
+            <div class="as-meta-item">
+              <div class="as-meta-top">AGE</div>
+              <div class="as-meta-val">9+</div>
+              <div class="as-meta-bot">Years Old</div>
+            </div>
+            <div class="as-meta-item">
+              <div class="as-meta-top">CHART</div>
+              <div class="as-meta-val">#4</div>
+              <div class="as-meta-bot">Games</div>
+            </div>
+            <div class="as-meta-item">
+              <div class="as-meta-top">DEVELOPER</div>
+              <div class="as-meta-val" style="font-size:18px;">👤</div>
+              <div class="as-meta-bot">Wanaka</div>
+            </div>
+            <div class="as-meta-item">
+              <div class="as-meta-top">LANGUAGE</div>
+              <div class="as-meta-val">EN</div>
+              <div class="as-meta-bot">+ 4 More</div>
+            </div>
+          </div>
+
+          <div class="as-gallery-section">
+            <div class="as-carousel" id="asCarousel"></div>
+            <div class="as-device-note">
+              <svg width="13" height="16" viewBox="0 0 14 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="1.5" y="1" width="11" height="18" rx="2.5"/>
+                <line x1="5.5" y1="16.5" x2="8.5" y2="16.5" stroke-linecap="round"/>
+              </svg>
+              <span>iPhone</span>
+            </div>
+          </div>
+
+          <div class="as-desc-sec">
+            <div class="as-desc-text">Swipe into endless free games, jump in with your friends, and build or remix any game in seconds — no code needed.
+
+• Endless free games, instant play
+• Squad up &amp; challenge your crew
+• Make your own worlds &amp; remix anything</div>
+            <div class="as-dev-row">
+              <div>
+                <div class="as-dev-name">Wanaka Games Inc.</div>
+                <div class="as-dev-sub">Developer</div>
+              </div>
+              <span style="color:var(--ios-sub);font-size:20px;">›</span>
+            </div>
+          </div>
+
+          <div class="as-ratings-sec">
+            <div class="as-sec-head">
+              <h2>Ratings &amp; Reviews</h2>
+              <a href="javascript:void(0)">See All</a>
+            </div>
+            <div class="as-rating-big">
+              <div>
+                <div class="as-score-num">4.9</div>
+                <div class="as-score-out">out of 5</div>
+              </div>
+              <div class="as-bars">
+                <div class="as-bar-row"><div class="as-bar-stars">★★★★★</div><div class="as-bar-track"><div class="as-bar-fill" style="width:92%"></div></div></div>
+                <div class="as-bar-row"><div class="as-bar-stars">★★★★</div><div class="as-bar-track"><div class="as-bar-fill" style="width:6%"></div></div></div>
+                <div class="as-bar-row"><div class="as-bar-stars">★★★</div><div class="as-bar-track"><div class="as-bar-fill" style="width:1.5%"></div></div></div>
+                <div class="as-bar-row"><div class="as-bar-stars">★★</div><div class="as-bar-track"><div class="as-bar-fill" style="width:0.5%"></div></div></div>
+                <div class="as-bar-row"><div class="as-bar-stars">★</div><div class="as-bar-track"><div class="as-bar-fill" style="width:0.5%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: SEARCH RESULTS PAGE (3-UP CONVERSION PREVIEW!) -->
+        <div class="ios-scroll" id="searchView" style="display:none;">
+          <div class="sr-header">
+            <div class="sr-search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>free games with friends</span>
+            </div>
+            <div class="sr-cancel">Cancel</div>
+          </div>
+
+          <div class="sr-app-block">
+            <div class="sr-app-top" id="openProductFromSearch" style="cursor:pointer;">
+              <div class="sr-icon"><img src="assets/icon.png" alt="Wanaka Games" /></div>
+              <div class="sr-info">
+                <div class="sr-name">Wanaka Games</div>
+                <div class="sr-sub">Play, Make &amp; Remix Free Games</div>
+                <div class="sr-stars">★★★★★ 1.2K</div>
+              </div>
+              <div class="sr-get">GET</div>
+            </div>
+            <div class="sr-three-grid" id="srThreeGrid"></div>
+          </div>
+
+          <div class="sr-app-block competitor">
+            <div class="sr-app-top">
+              <div class="sr-icon" style="background:linear-gradient(135deg,#6953ff,#a855f7);display:flex;align-items:center;justify-content:center;font-size:26px;">🎮</div>
+              <div class="sr-info">
+                <div class="sr-name">Other Games App (对比参考位)</div>
+                <div class="sr-sub">1000+ Mini Games &amp; Arcade</div>
+                <div class="sr-stars">★★★★☆ 28K</div>
+              </div>
+              <div class="sr-get">GET</div>
+            </div>
+            <div class="sr-three-grid">
+              <div class="sr-slot"><div class="comp-card" style="background:linear-gradient(180deg,#cfff57,#9ae622);color:#111;"><span>PLAY 1000+<br>GAMES</span><div style="width:86%;height:65%;background:#181a20;border-radius:10px;opacity:.9;"></div></div></div>
+              <div class="sr-slot"><div class="comp-card" style="background:linear-gradient(180deg,#5b4bff,#28236e);"><span>NO INSTALL</span><div style="width:86%;height:65%;background:rgba(255,255,255,0.16);border-radius:10px;"></div></div></div>
+              <div class="sr-slot"><div class="comp-card" style="background:linear-gradient(180deg,#1f2937,#0f172a);"><span>MINI GAMES</span><div style="width:86%;height:65%;background:rgba(255,255,255,0.12);border-radius:10px;"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tab Bar -->
+        <div class="ios-tabbar">
+          <div class="tab-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/></svg>
+            <span>Today</span>
+          </div>
+          <div class="tab-item active" id="tabGames">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>
+            <span>Games</span>
+          </div>
+          <div class="tab-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Apps</span>
+          </div>
+          <div class="tab-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5h5v5h-5z"/></svg>
+            <span>Arcade</span>
+          </div>
+          <div class="tab-item" id="tabSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search</span>
+          </div>
+        </div>
+
+        <div class="ios-home-ind"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-hint">提示：点第 1 张封面播放预告视频 · 按住商店图自由左右横滑 · 点任意截图可放大查看</div>
+</main>
+
+<!-- Subtle Mobile Switcher Pill (on iPhone Safari / Feishu) -->
+<div class="mobile-float">
+  <button class="active" data-m-view="product">详情页</button>
+  <button data-m-view="search">搜索页</button>
+  <button id="mThemeBtn">🌙</button>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <div class="lightbox-inner" id="lbContent"></div>
+</div>
+
+<div class="toast" id="toast">已复制链接</div>
+
+<script>
+const MEDIA = [
+  { type: 'video', url: 'assets/preview.mp4', poster: 'assets/poster.jpg' },
+  { type: 'image', src: 'assets/shot-1.jpg' },
+  { type: 'image', src: 'assets/shot-2.jpg' },
+  { type: 'image', src: 'assets/shot-3.jpg' },
+  { type: 'image', src: 'assets/shot-4.jpg' },
+  { type: 'image', src: 'assets/shot-5.jpg' },
+  { type: 'image', src: 'assets/shot-6.jpg' },
+];
+
+let currentView = 'product';
+let currentTheme = 'light';
+let currentPhoneScale = 1;
+let carouselDragged = false;
+
+let toastT = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  const box = document.getElementById('lbContent');
+  box.innerHTML = `<img src="${src}" alt="" />`;
+  lb.classList.add('open');
+}
+
+function buildProductCarousel() {
+  const wrap = document.getElementById('asCarousel');
+  wrap.innerHTML = '';
+
+  MEDIA.forEach((item) => {
+    const card = document.createElement('div');
+    card.className = 'as-media-card';
+
+    if (item.type === 'video') {
+      const vid = document.createElement('video');
+      vid.src = item.url;
+      vid.poster = item.poster;
+      vid.muted = false;
+      vid.loop = false;
+      vid.autoplay = false;
+      vid.preload = 'metadata';
+      vid.playsInline = true;
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      card.appendChild(vid);
+
+      const posterLayer = document.createElement('div');
+      posterLayer.className = 'vid-poster-layer';
+      posterLayer.innerHTML = `<img src="${item.poster}" alt="Wanaka Preview" />`;
+      card.appendChild(posterLayer);
+
+      const playIcon = document.createElement('div');
+      playIcon.className = 'vid-center-play';
+      playIcon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5-13-7.5z"/></svg>';
+      card.appendChild(playIcon);
+
+      const muteBtn = document.createElement('button');
+      muteBtn.className = 'vid-mute-btn hidden';
+      muteBtn.textContent = '🔊';
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        vid.muted = !vid.muted;
+        muteBtn.textContent = vid.muted ? '🔇' : '🔊';
+      });
+      card.appendChild(muteBtn);
+
+      let started = false;
+      vid.addEventListener('ended', () => {
+        started = false;
+        posterLayer.classList.remove('hidden');
+        playIcon.classList.remove('hidden');
+        muteBtn.classList.add('hidden');
+      });
+
+      card.addEventListener('click', () => {
+        if (carouselDragged) return;
+        if (vid.paused) {
+          if (!started) {
+            vid.currentTime = 0;
+            started = true;
+          }
+          posterLayer.classList.add('hidden');
+          playIcon.classList.add('hidden');
+          muteBtn.classList.remove('hidden');
+          vid.play().catch(() => {
+            // Fallback to muted play if mobile browser policy requires mute
+            vid.muted = true;
+            muteBtn.textContent = '🔇';
+            vid.play().catch(() => {});
+          });
+        } else {
+          vid.pause();
+          playIcon.classList.remove('hidden');
+        }
+      });
+    } else {
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.loading = 'eager';
+      card.appendChild(img);
+      card.addEventListener('click', () => {
+        if (carouselDragged) return;
+        openLightbox(item.src);
+      });
+    }
+    wrap.appendChild(card);
+  });
+  wrap.scrollLeft = 0;
+}
+
+function buildSearchGrid() {
+  const grid = document.getElementById('srThreeGrid');
+  grid.innerHTML = '';
+  MEDIA.slice(0, 3).forEach((item) => {
+    const slot = document.createElement('div');
+    slot.className = 'sr-slot';
+    if (item.type === 'video') {
+      const vid = document.createElement('video');
+      vid.src = item.url;
+      vid.poster = item.poster;
+      vid.muted = true;
+      vid.loop = false;
+      vid.autoplay = false;
+      vid.preload = 'metadata';
+      vid.playsInline = true;
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      slot.appendChild(vid);
+
+      const posterLayer = document.createElement('div');
+      posterLayer.className = 'vid-poster-layer';
+      posterLayer.innerHTML = `<img src="${item.poster}" alt="Wanaka Preview" />`;
+      slot.appendChild(posterLayer);
+
+      const playIcon = document.createElement('div');
+      playIcon.className = 'vid-center-play mini';
+      playIcon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 4.5v15l13-7.5-13-7.5z"/></svg>';
+      slot.appendChild(playIcon);
+
+      let started = false;
+      vid.addEventListener('ended', () => {
+        started = false;
+        posterLayer.classList.remove('hidden');
+        playIcon.classList.remove('hidden');
+      });
+      slot.addEventListener('click', () => {
+        if (vid.paused) {
+          if (!started) {
+            vid.currentTime = 0;
+            started = true;
+          }
+          posterLayer.classList.add('hidden');
+          playIcon.classList.add('hidden');
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+          playIcon.classList.remove('hidden');
+        }
+      });
+    } else {
+      slot.innerHTML = `<img src="${item.src}" alt="" />`;
+      slot.addEventListener('click', () => openLightbox(item.src));
+    }
+    grid.appendChild(slot);
+  });
+}
+
+// View & Theme Switchers
+function setView(v) {
+  currentView = v;
+  // Pause any playing videos when switching views
+  document.querySelectorAll('video').forEach(vid => vid.pause());
+  document.getElementById('productView').style.display = v === 'product' ? 'block' : 'none';
+  document.getElementById('searchView').style.display = v === 'search' ? 'block' : 'none';
+
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('[data-m-view]').forEach(b => b.classList.toggle('active', b.dataset.mView === v));
+  document.getElementById('tabGames').classList.toggle('active', v === 'product');
+  document.getElementById('tabSearch').classList.toggle('active', v === 'search');
+}
+
+function setTheme(t) {
+  currentTheme = t;
+  document.getElementById('iphoneScreen').classList.toggle('ios-dark', t === 'dark');
+  document.documentElement.classList.toggle('ios-dark', t === 'dark');
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ 浅色模式' : '🌙 深色模式';
+  document.getElementById('mThemeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+}
+
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+document.querySelectorAll('[data-m-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.mView)));
+document.getElementById('backToSearch').addEventListener('click', () => setView('search'));
+document.getElementById('openProductFromSearch').addEventListener('click', () => setView('product'));
+document.getElementById('tabGames').addEventListener('click', () => setView('product'));
+document.getElementById('tabSearch').addEventListener('click', () => setView('search'));
+
+document.getElementById('themeBtn').addEventListener('click', () => setTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+document.getElementById('mThemeBtn').addEventListener('click', () => setTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+function copyShareUrl() {
+  navigator.clipboard?.writeText(window.location.href).then(() => {
+    showToast('🔗 分享链接已复制，可直接发飞书 / 微信');
+  }).catch(() => showToast('请直接复制浏览器地址栏链接'));
+}
+document.getElementById('copyLinkBtn').addEventListener('click', copyShareUrl);
+document.getElementById('shareIconBtn').addEventListener('click', copyShareUrl);
+
+// Silky Free-Stop Momentum Horizontal Swipe
+const carousel = document.getElementById('asCarousel');
+let isDown = false, lastClientX = 0, dragDistance = 0, velocityX = 0, momentumRaf = null;
+
+function stopMomentum() {
+  if (momentumRaf) { cancelAnimationFrame(momentumRaf); momentumRaf = null; }
+}
+function startMomentum() {
+  if (Math.abs(velocityX) < 0.35) { velocityX = 0; return; }
+  function step() {
+    carousel.scrollLeft -= velocityX;
+    velocityX *= 0.935;
+    if (Math.abs(velocityX) >= 0.25) momentumRaf = requestAnimationFrame(step);
+    else { velocityX = 0; momentumRaf = null; }
+  }
+  momentumRaf = requestAnimationFrame(step);
+}
+carousel.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  stopMomentum();
+  isDown = true;
+  carouselDragged = false;
+  dragDistance = 0;
+  velocityX = 0;
+  lastClientX = e.clientX;
+});
+window.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const dx = (e.clientX - lastClientX) / Math.max(currentPhoneScale, 0.35);
+  lastClientX = e.clientX;
+  dragDistance += Math.abs(dx);
+  if (dragDistance > 5) carouselDragged = true;
+  carousel.scrollLeft -= dx;
+  velocityX = velocityX * 0.45 + dx * 0.55;
+});
+window.addEventListener('mouseup', () => {
+  if (!isDown) return;
+  isDown = false;
+  startMomentum();
+  setTimeout(() => { carouselDragged = false; }, 60);
+});
+
+// Lightbox close
+document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target.id === 'lightbox') e.currentTarget.classList.remove('open');
+});
+
+// Responsive iPhone scaling on desktop
+function fitPhoneScale() {
+  const scaler = document.getElementById('phoneScaler');
+  if (window.innerWidth <= 768) {
+    currentPhoneScale = 1;
+    scaler.style.transform = 'none';
+    return;
+  }
+  const availH = window.innerHeight - 116;
+  const availW = window.innerWidth - 48;
+  const scale = Math.min(1, availH / 876, availW / 417);
+  currentPhoneScale = scale;
+  scaler.style.transform = `scale(${scale.toFixed(3)})`;
+}
+window.addEventListener('resize', fitPhoneScale);
+
+// Boot
+buildProductCarousel();
+buildSearchGrid();
+fitPhoneScale();
+</script>
+</body>
+</html>
